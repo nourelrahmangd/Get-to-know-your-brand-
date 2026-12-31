@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project Brief | Nour Elrahman</title>
+<meta name="claude:search" content="Bilingual Arabic and English design project brief by Nour Elrahman, graphic and brand designer. A client answers questions in six steps and copies the answers to send back. فورم بداية مشروع تصميم.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Manrope:wght@400;700&family=Shantell+Sans:wght@800&family=El+Messiri:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f1ea;--card:#fffaf0;--ink:#16265c;--line:#d8d0c2;--blue:#2456c8;--yellow:#ffd93d;--red:#d7263d;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1730;--card:#19234a;--ink:#f5f1ea;--line:#35417a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1730;--card:#19234a;--ink:#f5f1ea;--line:#35417a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.7 Manrope,Tajawal,Tahoma,sans-serif}
+header{background:var(--blue);color:#fff;padding:1.2rem 1.2rem 1.8rem}
+.wrap{max-width:38rem;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center}
+.tag{background:var(--yellow);color:#16265c;font-weight:700;font-size:.8rem;padding:0 .5rem;rotate:-2deg}
+.name{font:800 2.3rem/1.15 "Shantell Sans",cursive;color:var(--yellow);text-shadow:3px 3px #16265c;margin:1rem 0 .6rem;direction:ltr;text-align:start}
+.role{display:inline-block;background:var(--red);box-shadow:4px 4px #16265c;padding:.1rem .8rem;font:700 1.05rem Fraunces,"El Messiri",serif;rotate:-2deg}
+.check{height:16px;background:conic-gradient(var(--red) 25%,var(--yellow) 0 50%,var(--red) 0 75%,var(--yellow) 0) 0 0/16px 16px}
+main{max-width:38rem;margin:auto;padding:1.2rem}
+.steps{display:flex;gap:6px;margin:.3rem 0 1rem}
+.steps i{flex:1;height:6px;border-radius:9px;background:var(--line)}
+.steps i.on{background:var(--red)}
+.card{background:var(--card);border:3px solid var(--red);border-radius:12px;box-shadow:5px 5px #16265c;padding:1.3rem}
+h2{font:900 1.5rem Fraunces,"El Messiri",serif;margin:0}
+label,.q{display:block;font-weight:700;margin:1.1rem 0 .4rem}
+input,textarea{width:100%;font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:.5rem .8rem}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+button{font:700 .95rem Manrope,Tajawal,sans-serif;cursor:pointer;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:99px;padding:.3rem 1rem}
+button[aria-pressed=true]{background:var(--yellow);border-color:#16265c;color:#16265c}
+.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.bi{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 1rem}
+.bi>span{flex:1 1 13rem}
+.bi>[lang=en]{direction:ltr;text-align:left;opacity:.75;font-size:.9em}
+nav{display:flex;justify-content:space-between;margin-top:1.3rem}
+footer{text-align:center;font-style:italic;font-size:.85rem;padding:1rem}
+</style>
+</head>
+<body>
+<header dir="ltr"><div class="wrap">
+<span class="tag">Project Brief 2027</span>
+<div class="name">Nour Elrahman</div>
+<div class="role">Graphic and Brand Designer</div>
+</div></header>
+<div class="check"></div>
+<main>
+<div class="steps" id="steps"></div>
+<div class="card" id="card"></div>
+<nav><button id="back">السابق · Back</button><button class="main" id="next"></button></nav>
+</main>
+<footer dir="ltr">Where chaos finds form</footer>
+<script>
+// s = short text, a = long text, c = choices, o = single choice
+const S=[
+['خلينا نتعرف','Contact Details',[['s','اسمك إيه؟','Full name'],['s','اسم البراند أو المشروع','Brand or project name'],['s','رقمك أو الإيميل','Phone or email']]],
+['الشغل والهدف','Business & Objectives',[['a','شغلك إيه، وإيه اللي بيميزك عن غيرك؟','What does your business do, and what sets it apart?'],['a','جمهورك مين؟ (السن، المكان، الاهتمامات)','Who is your target audience? (age, location, interests)'],['c','إيه أهم هدف من التصميم؟','What is the primary objective of this design?','زيادة المبيعات/Increase sales|الناس تعرف البراند/Brand awareness|إعلان عن عرض/Promote an offer|تجديد الهوية/Refresh identity']]],
+['شخصية البراند','Brand Personality',[['a','لو البراند بتاعك شخص، هيبقى عامل إزاي؟','If your brand were a person, how would you describe them?'],['c','إيه الصفات اللي شبهه؟','Which traits best represent it?','هادئة/Calm|جريئة/Bold|مرحة/Playful|رسمية/Formal|فاخرة/Luxurious|بسيطة/Minimal|عصرية/Modern|كلاسيكية/Classic|دافئة/Warm']]],
+['الإحساس','Desired Impression',[['c','عايز الناس تحس بإيه لما تشوف الشغل؟','What should your audience feel?','الثقة/Trust|الحماس/Excitement|الراحة/Comfort|الفخامة/Prestige|البهجة/Joy|الفضول/Curiosity|الحنين/Nostalgia'],['a','وإيه الإحساس اللي مش عايزه يوصل خالص؟','What impression must it never give?']]],
+['الشغل المطلوب وذوقك','Scope & Style',[['a','محتاج إيه بالظبط؟ (العدد والمقاسات)','What deliverables do you need? (quantity and sizes)'],['c','التصميم هيتستخدم فين؟','Where will the design be used?','التواصل الاجتماعي/Social media|طباعة/Print|موقع أو تطبيق/Website or app|التغليف/Packaging'],['o','المحتوى جاهز؟ (كلام، صور، لوجو)','Is the content ready? (text, photos, logo)','جاهز/Ready|جزء منه جاهز/Partly ready|لسه محتاج يتجهز/Needs creating'],['s','عندك ألوان أو خطوط ثابتة؟','Do you have approved colours or fonts?'],['a','ابعت أمثلة عاجباك وقول ليه','Share references you like, and why'],['s','فيه ستايل أو ألوان مش عايزها؟','Any styles or colours to avoid?']]],
+['الوقت والميزانية','Timeline & Budget',[['s','محتاج الشغل إمتى؟','What is your deadline?'],['s','ميزانيتك في حدود كام؟','What is your estimated budget?'],['s','مين صاحب الموافقة النهائية؟','Who gives final approval?'],['o','محتاج الملفات المفتوحة؟','Do you need the source files?','أيوه/Yes|النهائي بس/Final files only|مش متأكد/Not sure'],['a','أي حاجة تانية؟','Additional notes']]]
+];
+const K='brief-v2';let ans={},i=0;
+try{ans=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(ans))}catch(e){}};
+const $=x=>document.getElementById(x);
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+const bi=(t,a,e,c)=>{const n=el(t,'','bi'+(c?' '+c:'')),x=el('span',a),y=el('span',e);y.lang='en';n.append(x,y);return n};
+const text=()=>S.map(([a,e,qs],s)=>a+' | '+e+'\n'+qs.map(([t,qa,qe,o],n)=>{let v=ans[s+'-'+n];if(o)v=(v||[]).map(x=>o.split('|')[x]).join('، ');return '• '+qa+' | '+qe+'\n  '+(v||'—')}).join('\n')).join('\n\n');
+function draw(){
+$('steps').innerHTML=S.map((_,n)=>'<i class="'+(n<=i?'on':'')+'"></i>').join('');
+const c=$('card');c.innerHTML='';const end=i===S.length;
+$('back').style.visibility=i?'visible':'hidden';
+$('next').style.display=end?'none':'';
+$('next').textContent=i===S.length-1?'إنهاء · Finish':'التالي · Next';
+if(end){
+const b=el('button','نسخ الإجابات · Copy answers','main'),o=el('textarea');o.rows=12;o.readOnly=true;o.dir='auto';o.value=text();o.style.marginTop='1rem';
+const no=()=>{o.select();b.textContent='حدد النص وانسخه · Select and copy'};
+b.onclick=()=>navigator.clipboard?navigator.clipboard.writeText(o.value).then(()=>b.textContent='تم النسخ · Copied ✓',no):no();
+c.append(bi('h2','شكراً ليك','Thank you'),bi('p','انسخ إجاباتك وابعتهالي.','Please copy your answers and send them to me.'),b,o);return}
+const [a,e,qs]=S[i];c.append(bi('h2',a,e));
+qs.forEach(([t,qa,qe,opts],n)=>{
+const k=i+'-'+n;
+if(!opts){const l=el('label'),f=el(t==='a'?'textarea':'input');f.dir='auto';f.value=ans[k]||'';f.oninput=()=>{ans[k]=f.value;save()};l.append(bi('span',qa,qe),f);c.append(l);return}
+const w=el('div','','chips');
+opts.split('|').forEach((o,x)=>{const b=el('button',o.replace('/',' · '));b.setAttribute('aria-pressed',(ans[k]||[]).includes(x));
+b.onclick=()=>{let v=ans[k]||[];v=v.includes(x)?v.filter(y=>y!==x):t==='o'?[x]:[...v,x];ans[k]=v;save();[...w.children].forEach((z,y)=>z.setAttribute('aria-pressed',v.includes(y)))};
+w.append(b)});
+c.append(bi('p',qa,qe,'q'),w)});
+}
+$('next').onclick=()=>{i++;draw();scrollTo(0,0)};
+$('back').onclick=()=>{i--;draw();scrollTo(0,0)};
+draw();
+</script>
+</body>
+</html>
